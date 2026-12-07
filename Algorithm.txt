@@ -1,0 +1,38 @@
+Algorithm Design
+Section 1.6 summarises the approach. The step-by-step algorithms are given below, one for the main program and one for each function.
+2.1 Main program
+Step 1.	Start CHC-Track.
+Step 2.	Set the constants: FEVER_TEMP = 38.0, HIGH_FEVER_TEMP = 39.5, CHILD_AGE_LIMIT = 5, ELDERLY_AGE = 65, REORDER_LEVEL = 20, MAX_AGE = 120, MIN_TEMP = 30.0 and MAX_TEMP = 45.0.
+Step 3.	Create empty redQueue, yellowQueue and greenQueue. Load the medicine names and stock quantities. Set totalRegistered and totalServed to 0 and running to TRUE.
+Step 4.	While running is TRUE, display the menu and read the user’s choice.
+Step 5.	If the choice is 1, run registerPatient. If 2, run callNextPatient. If 3, run dispenseMedicine. If 4, run checkStockLevels. If 5, run generateDailySummary. If 6, set running to FALSE. Otherwise display “Invalid choice”.
+Step 6.	Return to Step 4.
+Step 7.	When running is FALSE, display a goodbye message and stop.
+2.2 registerPatient
+Step 1.	Read name, age, temperature, symptomDays, isPregnant, hasBreathingDifficulty, hasSevereBleeding and isUnconscious.
+Step 2.	Check the age and temperature with validateInput. If they are invalid, display an error message and go back to Step 1.
+Step 3.	Call determineTriagePriority to get RED, YELLOW or GREEN.
+Step 4.	Add the patient to the end of the queue that matches the priority.
+Step 5.	Add 1 to totalRegistered and display the ticket number and priority.
+2.3 determineTriagePriority
+Step 1.	Set hasFever to TRUE if temperature is 38.0 or more.
+Step 2.	Set isHighRisk to TRUE if age is below 5, or 65 or above, or the patient is pregnant.
+Step 3.	Set isEmergency to TRUE if the patient is unconscious, has severe bleeding, has difficulty breathing, or has a temperature of 39.5 or more.
+Step 4.	If isEmergency is TRUE, return RED.
+Step 5.	Otherwise, if hasFever is TRUE and (isHighRisk is TRUE or symptomDays is 3 or more), return YELLOW.
+Step 6.	Otherwise, return GREEN.
+2.4 callNextPatient
+Step 1.	If redQueue has patients, remove the first one. Otherwise, if yellowQueue has patients, remove the first one. Otherwise, if greenQueue has patients, remove the first one.
+Step 2.	If all three queues are empty, display “No patients are waiting” and stop.
+Step 3.	Add 1 to totalServed and display the name and priority of the patient being called.
+2.5 dispenseMedicine
+Step 1.	Read medicineName and quantityNeeded.
+Step 2.	Set index to 0 and found to FALSE.
+Step 3.	While index is less than medicineCount and found is FALSE, compare medicineNames[index] with medicineName. If they match, set found to TRUE, otherwise add 1 to index.
+Step 4.	If found is FALSE, display “Medicine not listed” and stop.
+Step 5.	If stockQty[index] is less than quantityNeeded, display “Insufficient stock, refer patient” and stop.
+Step 6.	Subtract quantityNeeded from stockQty[index] and display a dispensing confirmation with the remaining stock.
+Step 7.	If stockQty[index] is now 20 or less, display a LOW STOCK ALERT.
+2.6 checkStockLevels and generateDailySummary
+Step 1.	checkStockLevels: for every medicine from the first to the last, if stockQty is 20 or less, display it as LOW and add 1 to lowCount. If lowCount is 0, display “All medicines are above the reorder level”.
+Step 2.	generateDailySummary: calculate waiting as the sum of the three queue sizes. Display totalRegistered, totalServed, waiting and the waiting count for each priority. Then display every medicine with its current stock.
